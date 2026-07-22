@@ -80,7 +80,11 @@ if (USE_GITHUB_DATA === "true") {
     });
     res.on("end", () => {
       fs.writeFile("./public/profile.json", data, function (err) {
-        if (err) return console.log(err);
+        if (err) {
+          console.error(err);
+          process.exitCode = 1;
+          return;
+        }
         console.log("saved file to public/profile.json");
       });
     });
@@ -108,7 +112,7 @@ if (MEDIUM_USERNAME !== undefined) {
 
     console.log(`statusCode: ${res.statusCode}`);
     if (res.statusCode !== 200) {
-      throw new Error(ERR.requestMediumFailed);
+      throw new Error(ERR.requestFailedMedium);
     }
 
     res.on("data", d => {
@@ -116,7 +120,11 @@ if (MEDIUM_USERNAME !== undefined) {
     });
     res.on("end", () => {
       fs.writeFile("./public/blogs.json", mediumData, function (err) {
-        if (err) return console.log(err);
+        if (err) {
+          console.error(err);
+          process.exitCode = 1;
+          return;
+        }
         console.log("saved file to public/blogs.json");
       });
     });
