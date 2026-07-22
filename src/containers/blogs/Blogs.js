@@ -29,6 +29,7 @@ export default function Blogs() {
             if (result.ok) {
               return result.json();
             }
+            throw result;
           })
           .then(response => {
             setMediumBlogsFunction(response.items);
