@@ -6,6 +6,7 @@ import {Fade} from "react-reveal";
 import email from "../../assets/lottie/email";
 import DisplayLottie from "../../components/displayLottie/DisplayLottie";
 import StyleContext from "../../contexts/StyleContext";
+import {withDarkMode} from "../../utils";
 
 export default function Contact() {
   const {isDark} = useContext(StyleContext);
@@ -24,11 +25,7 @@ export default function Contact() {
             >
               {contactInfo.subtitle}
             </p>
-            <div
-              className={
-                isDark ? "dark-mode contact-text-div" : "contact-text-div"
-              }
-            >
+            <div className={withDarkMode(isDark, "contact-text-div")}>
               {contactInfo.number && (
                 <>
                   <a
