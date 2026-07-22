@@ -1,18 +1,10 @@
 import React from "react";
 import "./AchievementCard.scss";
+import {openUrlInNewTab, withDarkMode} from "../../utils";
 
 export default function AchievementCard({cardInfo, isDark}) {
-  function openUrlInNewTab(url, name) {
-    if (!url) {
-      console.log(`URL for ${name} not found`);
-      return;
-    }
-    var win = window.open(url, "_blank");
-    win.focus();
-  }
-
   return (
-    <div className={isDark ? "dark-mode certificate-card" : "certificate-card"}>
+    <div className={withDarkMode(isDark, "certificate-card")}>
       <div className="certificate-image-div">
         <img
           src={cardInfo.image}
@@ -21,10 +13,8 @@ export default function AchievementCard({cardInfo, isDark}) {
         ></img>
       </div>
       <div className="certificate-detail-div">
-        <h5 className={isDark ? "dark-mode card-title" : "card-title"}>
-          {cardInfo.title}
-        </h5>
-        <p className={isDark ? "dark-mode card-subtitle" : "card-subtitle"}>
+        <h5 className={withDarkMode(isDark, "card-title")}>{cardInfo.title}</h5>
+        <p className={withDarkMode(isDark, "card-subtitle")}>
           {cardInfo.description}
         </p>
       </div>
@@ -33,9 +23,7 @@ export default function AchievementCard({cardInfo, isDark}) {
           return (
             <span
               key={i}
-              className={
-                isDark ? "dark-mode certificate-tag" : "certificate-tag"
-              }
+              className={withDarkMode(isDark, "certificate-tag")}
               onClick={() => openUrlInNewTab(v.url, v.name)}
             >
               {v.name}

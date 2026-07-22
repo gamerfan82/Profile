@@ -2,6 +2,7 @@ import React, {createRef, useContext} from "react";
 import {Fade, Slide} from "react-reveal";
 import "./EducationCard.scss";
 import StyleContext from "../../contexts/StyleContext";
+import {withDarkMode} from "../../utils";
 
 export default function EducationCard({school}) {
   const imgRef = createRef();
@@ -38,13 +39,7 @@ export default function EducationCard({school}) {
             <h5 className="education-text-school">{school.schoolName}</h5>
 
             <div className="education-text-details">
-              <h5
-                className={
-                  isDark
-                    ? "dark-mode education-text-subHeader"
-                    : "education-text-subHeader"
-                }
-              >
+              <h5 className={withDarkMode(isDark, "education-text-subHeader")}>
                 {school.subHeader}
               </h5>
               <p
